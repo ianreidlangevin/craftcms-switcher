@@ -23,7 +23,7 @@ To install the plugin, follow these instructions.
 
 ## Overview
 
-The Switcher plugin for Craft CMS provides a Twig function for generating a site switcher on your webpage. This switcher can be configured to display sites from the current group or all groups. The plugin is compatible with Craft CMS 4.x.
+The Switcher plugin for Craft CMS provides a Twig function for generating a site switcher on your webpage. This switcher can be configured to display sites from the current group or all groups.
 
 
 ## Twig function

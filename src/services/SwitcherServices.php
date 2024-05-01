@@ -2,11 +2,11 @@
 
 namespace ianreid\switcher\services;
 
-use Craft;
+use craft\models\Site;
 use craft\helpers\ArrayHelper;
 use craft\base\Element;
-use craft\models\Site;
 use craft\base\Component;
+use Craft;
 
 class SwitcherServices extends Component
 {
@@ -147,7 +147,7 @@ class SwitcherServices extends Component
          if (array_key_exists('uri', $item)) {
             $urlAndSite['url'] = rtrim($relatedSite->baseUrl, '/') . '/' . $item['uri'];
          } else {
-            $urlAndSite['url'] = $site->baseUrl;
+            $urlAndSite['url'] = $relatedSite->baseUrl;
          }
 
          $switcherData = array_merge($switcherData, [$urlAndSite]);
