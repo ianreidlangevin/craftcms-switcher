@@ -2,7 +2,7 @@
    "name": "ianreid/switcher",
    "description": "A flexible and easy-to-use sites switcher for Craft CMS.",
    "type": "craft-plugin",
-   "version": "1.3",
+   "version": "1.4",
    "keywords": [
       "craft",
       "cms",

@@ -84,36 +84,40 @@ class SwitcherServices extends Component
     * @param bool $redirectHomeIfMissing - if element is missing or disable - show site but link to baseUrl
     * @return array
     */
-   private function buildDataForElement(Element $sourceElement, bool $redirectHomeIfMissing): array
-   {
-      $enabledSites = $this->_switcherSites;
-      $switcherData = [];
-
-      $enabledSitesIds = Craft::$app->elements->getEnabledSiteIdsForElement($sourceElement->id);
-
-      if ($redirectHomeIfMissing === false) {
-         $enabledSites = array_filter($this->_switcherSites, fn ($site) => in_array($site->id, $enabledSitesIds, false));
-      }
-
-      foreach ($enabledSites as $site) {
-         $urlAndSite = [];
-         // if source is not enabled for a site but exists, add the home redirect (baseUrl) 
-         if ($redirectHomeIfMissing === true and !in_array($site->id, $enabledSitesIds)) {
-            $urlAndSite['url'] = $site->baseUrl;
-         } elseif ($sourceElement->uriFormat === "__home__") {
-            $urlAndSite['url'] = $site->baseUrl;
-         } else {
-            $uri = Craft::$app->elements->getElementUriForSite($sourceElement->id, $site->id);
-            $urlAndSite['url'] = rtrim($site->baseUrl, '/') . '/' . $uri;
-         }
-         $urlAndSite['site'] = $site;
-
-         $switcherData = array_merge($switcherData, [$urlAndSite]);
-      }
-      unset($site);
-
-      return $switcherData;
-   }
+    private function buildDataForElement(Element $sourceElement, bool $redirectHomeIfMissing): array
+    {
+       $enabledSites = $this->_switcherSites;
+       $switcherData = [];
+       $sourceElementId = $sourceElement->id;
+       $enabledSitesIds = [];
+       
+       if ($sourceElementId) {
+          $enabledSitesIds = Craft::$app->elements->getEnabledSiteIdsForElement($sourceElementId);
+       }
+ 
+       if ($redirectHomeIfMissing === false) {
+          $enabledSites = array_filter($this->_switcherSites, fn ($site) => in_array($site->id, $enabledSitesIds, false));
+       }
+ 
+       foreach ($enabledSites as $site) {
+          $urlAndSite = [];
+          // if source is not enabled for a site but exists, add the home redirect (baseUrl) 
+          if ($redirectHomeIfMissing === true and !in_array($site->id, $enabledSitesIds)) {
+             $urlAndSite['url'] = $site->baseUrl;
+          } elseif ($sourceElement->uriFormat === "__home__") {
+             $urlAndSite['url'] = $site->baseUrl;
+          } else {
+             $uri = Craft::$app->elements->getElementUriForSite($sourceElement->id, $site->id);
+             $urlAndSite['url'] = rtrim($site->baseUrl, '/') . '/' . $uri;
+          }
+          $urlAndSite['site'] = $site;
+ 
+          $switcherData = array_merge($switcherData, [$urlAndSite]);
+       }
+       unset($site);
+ 
+       return $switcherData;
+    }
 
    /**
     * Returns switcher data if source is an array (ex: checkout pages, search results, etc.)

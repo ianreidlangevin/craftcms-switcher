@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 1.4
+### Updated
+- Fix missing element id when validating a front-end form returning the entry object
+
 ## 1.3
 ### Updated
 - Fix $site variable error and run Craft 5 Rector ruleset
