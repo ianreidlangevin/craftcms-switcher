@@ -2,21 +2,17 @@
 
 namespace ianreid\switcher;
 
-use ianreid\switcher\models\Settings;
 use ianreid\switcher\services\SwitcherServices as Service;
 use ianreid\switcher\twigextensions\SwitcherTwigExtension;
 
 use Craft;
 use craft\base\Plugin;
-use craft\helpers\FileHelper;
 
 class Switcher extends Plugin
 {
+   public string $schemaVersion = '1.0.0';
 
-   // Public Methods
-   // --------------------------------------------------------------------------
-
-   public function init()
+   public function init(): void
    {
       parent::init();
 

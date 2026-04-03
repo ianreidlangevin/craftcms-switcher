@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 2.0.0 - 2026-04-03
+### Changed
+- Dropped Craft 3/4 support; now requires `craftcms/cms: ^5.0` and PHP `^8.2`
+- Added `void` return type to `Plugin::init()` as required by Craft 5
+- Added `$schemaVersion` property to the plugin class
+- Removed unused `Settings` model import and `FileHelper` import from main plugin class
+- Added typed properties to `SwitcherServices` (`array`, `?Site`)
+- Fixed `SwitcherServices::__construct()` to call `parent::__construct()` (required by Yii2 components)
+- Added `string` and `array` return types to Twig extension methods
+- Removed unused `Craft` import from `SwitcherTwigExtension`
+- Replaced `and` with `&&` in boolean condition for PHP best practices
+
 ## 1.4
 ### Updated
 - Fix missing element id when validating a front-end form returning the entry object

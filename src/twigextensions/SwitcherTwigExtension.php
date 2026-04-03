@@ -4,7 +4,6 @@ namespace ianreid\switcher\twigextensions;
 
 use ianreid\switcher\Switcher;
 
-use Craft;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -12,12 +11,12 @@ use Twig\TwigFunction;
 class SwitcherTwigExtension extends AbstractExtension
 {
 
-   public function getName()
+   public function getName(): string
    {
       return 'Switcher';
    }
 
-   public function getFunctions()
+   public function getFunctions(): array
    {
       return [
          // legacy naming

@@ -14,22 +14,23 @@ class SwitcherServices extends Component
    // Vars
    // --------------------------------------------------------------------------
 
-   private $_switcherSites = [];
-   private $_allSites = [];
-   private $_currentSite;
+   private array $_switcherSites = [];
+   private array $_allSites = [];
+   private ?Site $_currentSite = null;
 
 
    // Constructor
    // --------------------------------------------------------------------------
 
-   public function __construct()
+   public function __construct($config = [])
    {
+      parent::__construct($config);
       $this->_allSites = Craft::$app->getSites()->getAllSites();
       $this->_currentSite = Craft::$app->getSites()->currentSite;
    }
 
 
-   // Pulic methods
+   // Public methods
    // --------------------------------------------------------------------------
 
    /**
@@ -102,7 +103,7 @@ class SwitcherServices extends Component
        foreach ($enabledSites as $site) {
           $urlAndSite = [];
           // if source is not enabled for a site but exists, add the home redirect (baseUrl) 
-          if ($redirectHomeIfMissing === true and !in_array($site->id, $enabledSitesIds)) {
+          if ($redirectHomeIfMissing === true && !in_array($site->id, $enabledSitesIds)) {
              $urlAndSite['url'] = $site->baseUrl;
           } elseif ($sourceElement->uriFormat === "__home__") {
              $urlAndSite['url'] = $site->baseUrl;

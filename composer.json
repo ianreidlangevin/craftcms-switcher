@@ -2,7 +2,7 @@
    "name": "ianreid/switcher",
    "description": "A flexible and easy-to-use sites switcher for Craft CMS.",
    "type": "craft-plugin",
-   "version": "1.4",
+   "version": "2.0.0",
    "keywords": [
       "craft",
       "cms",
@@ -26,7 +26,8 @@
       }
    ],
    "require": {
-      "craftcms/cms": "^3.0|^4.0|^5.0"
+      "php": "^8.2",
+      "craftcms/cms": "^5.0"
    },
    "autoload": {
       "psr-4": {
@@ -39,7 +40,7 @@
       "developer": "Ian Reid Langevin",
       "developerUrl": "https://www.reidlangevin.com",
       "documentationUrl": "https://github.com/ianreidlangevin/craftcms-switcher",
-      "changelogUrl": "https://github.com/ianreidlangevin/craftcms-switcher/blob/v1/CHANGELOG.md",
+      "changelogUrl": "https://github.com/ianreidlangevin/craftcms-switcher/blob/v2/CHANGELOG.md",
       "class": "ianreid\\switcher\\Switcher"
    },
    "require-dev": {
